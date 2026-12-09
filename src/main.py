@@ -12,7 +12,7 @@ PESO_EXAMEN = 0.50
 PESO_TRABAJOS = 0.20
 CALIFICACION_MINIMA = 0
 CALIFICACION_MAXIMA = 10
-CALIFICACION_APROVATORIA = 7
+CALIFICACION_APROVATORIA = 6
 
 # --------- Grupos ---------
 GRUPOS = {"A", "B", "C", "D", "E", "F", "G"}
@@ -35,7 +35,7 @@ def llamar_pantallas(_llamar:str):
             print(" +====================================================+")
 
         case "principal":
-            print("+================ MENU PRINCIPAL ===================+")
+            print("+================ MENÚ PRINCIPAL ===================+")
             print("||                                                 ||")
             print("|| 1.- Registrar Alumno                            ||")
             print("|| 2.- Consultar Alumno                            ||")
@@ -61,7 +61,7 @@ def llamar_pantallas(_llamar:str):
             print("||  2.- Vespertino                                    ||")
             print(" +====================================================+")
 
-        case "registarAlumno":
+        case "registrarAlumno":
             print(" +================ Registrar Alumno ==================+")
             print("||  0.- Salir                                         ||")
             print("||  1.- Ingresar Nombre                               ||")
@@ -73,8 +73,8 @@ def llamar_pantallas(_llamar:str):
 
         case "consultarAlumno":
             print(" +=========================== Consultar Alumnos ============================+")
-            print("||  Valores de:                   Niveles de calificacion:                 ||")
-            print("||  Examen:", PESO_EXAMEN,"% Trabajos:", PESO_TRABAJOS,"% Minima: ", CALIFICACION_MINIMA," Maxima:", CALIFICACION_MAXIMA,"Aprovatorio: ", CALIFICACION_APROVATORIA,"  ||")
+            print("||  Valores de:                   Niveles de calificación:                 ||")
+            print("||  Examen:", PESO_EXAMEN,"% Trabajos:", PESO_TRABAJOS,"% Mínima: ", CALIFICACION_MINIMA," Máxima:", CALIFICACION_MAXIMA,"Aprobatoria: ", CALIFICACION_APROVATORIA,"  ||")
             print("||  Para salir presione 0 o 1 para modificar                               ||")
             print(" +==========================================================================+")
 
@@ -85,7 +85,7 @@ def llamar_pantallas(_llamar:str):
             print(" +=====================================================+")
 
         case _:
-            return "Llama el menu carrera, turno, registrarAlum y otras"
+            return "Opción no válida"
 #endregion
 
 #region Funciones
@@ -108,14 +108,14 @@ def guardar_usuarios(usuarios):
     with open(ARCHIVO_USUARIO, "w", encoding="utf-8") as f:
         json.dump(usuarios, f, indent=4, ensure_ascii=False)
 
-# --------- Hashear Contrasenia ---------
+# --------- Hashear contraseña ---------
 def hash_contrasenia(_password:str) -> str:
     return hashlib.sha256(_password.encode("utf-8")).hexdigest()
 
 # --------- Validar Usuario ---------
 def validar_usuario(_usr:str) -> bool:
     if not (5 <= len(_usr) <= 14):
-        print("El usuario debe de tener de 5 a 14 caracteres")
+        print("El usuario debe tener de 5 a 14 caracteres")
         return False
 
     if not _usr.isdigit():
@@ -124,15 +124,15 @@ def validar_usuario(_usr:str) -> bool:
 
     return True
 
-# --------- Validar Usuario y contrasenia ---------
+# --------- Validar Usuario y contraseña ---------
 def validar_usuarioContrasenia(_usr:str, _psswd:str) -> bool:
     # verificar que:
     #   no sea nulo
-    #   contrasenia no menor o mayor de 8 a 14 caracteres
+    #   contraseña no menor o mayor de 8 a 14 caracteres
     #   usuario no menor o mayor de 5 a 14 caracteres
-    #   la contrasenia son caracteres y numeros
+    #   la contraseña son caracteres y numeros
     #   El usuario solo puede ser numero
-    # falta comparar una contrasenia real
+    # falta comparar una contraseña real
     #
     if not _usr or not _psswd:
         print("El usuario y la contraseña no pueden estar vacíos.")
@@ -155,7 +155,7 @@ def validar_usuarioContrasenia(_usr:str, _psswd:str) -> bool:
 # --------- Registrar Usuario ---------
 def registrar():
 
-    # agregar un validar contrasenia
+    # agregar un validar contraseña
     # para ver si esta correcta con la que se agrega
 
     usuarios = cargar_usuarios()
@@ -163,7 +163,7 @@ def registrar():
         usuario = input("Ingrese nuevo usuario: ").strip()
 
         if not usuario:
-            print("El usuario no puesde estar vacío.")
+            print("El usuario no puede estar vacío.")
             continue
         if usuario in usuarios:
             print("El usuario ya existe.")
@@ -181,14 +181,14 @@ def registrar():
         guardar_usuarios(usuarios)
         print("Usuario registrado correctamente.")
 
-        print("Registrar otro usuario? ('S' para registar otro, o enter/cualquier letra para salir). ")
+        print("¿Registrar otro usuario? ('S' para registrar otro, o enter/cualquier letra para salir). ")
         opt = input(": ")
         opt = opt.upper()
 
         if opt != 'S':
             break
 
-# --------- Iniciar sesion ---------
+# --------- Iniciar sesión ---------
 def logon():
     usuarios = cargar_usuarios()
     usuario = input("Usuario (ingresa de 5 a 14 caracteres): ").strip()
@@ -314,8 +314,8 @@ def validar_nombre(_nombre:str):
         print("El nombre no puede estar vacío.")
         return None
 
-    if not (15 <= len(_nombre) <= 50):
-        print("El nombre del alumno no cumplen con la longitud permitida")
+    if not (12 <= len(_nombre) <= 50):
+        print("El nombre del alumno no cumple con la longitud permitida")
         return None
 
     for letra in _nombre:
@@ -325,7 +325,7 @@ def validar_nombre(_nombre:str):
 
     return " ".join(palabra.capitalize() for palabra in _nombre.split())
 
-# ---------- Matricula ----------
+# ---------- Matrícula ----------
 def generar_matricula(_carrera:int, _id_estudiante:int)-> str:
     #   26      04          1154
     #   Anio    carrera     id Estudiante
@@ -355,7 +355,7 @@ def pedir_carrera():
             carrera = 0
         if 1 <= carrera <= 7:
             return carrera
-        print("La opcion de carrera no es valida")
+        print("La opción de carrera no es válida")
 
 # --------- Pedir turno ---------
 def pedir_turno():
@@ -367,7 +367,7 @@ def pedir_turno():
             turno = 0
         if 1 <= turno <= 2:
             return turno
-        print("La opcion de turno no es valida")
+        print("La opción de turno no es válida")
 
 # --------- Pedir grupo ---------
 def pedir_grupo():
@@ -379,7 +379,7 @@ def pedir_grupo():
             continue
 
         if len(grupo) > 4:
-            print("El grupo sobrepasa de 4 caracteres")
+            print("El grupo sobrepasa los 4 caracteres")
             continue
 
         if len(grupo) != 4 or not grupo[0].isalpha() or not grupo[1:].isdigit():
@@ -394,10 +394,10 @@ def pedir_grupo():
 
 # --------- Calificaciones (HU4 - HU6) ---------
 def pedir_calificacion(_campo):
-    """Captura una calificacion decimal de 0 a 10 (HU4 CA2 - CA3).
-    Texto -> 'Error, favor de ingresar un valor numérico'.
-    Fuera de rango -> 'Calificación fuera del rango permitido'.
-    No avanza hasta que el valor sea valido."""
+    # Captura una calificacion decimal de 0 a 10 (HU4 CA2 - CA3).
+    # Texto -> 'Error, favor de ingresar un valor numérico'.
+    # Fuera de rango -> 'Calificación fuera del rango permitido'.
+    # No avanza hasta que el valor sea valido.
     while True:
         texto = input(f"{_campo} (0 a 10): ").strip()
         try:
@@ -411,8 +411,8 @@ def pedir_calificacion(_campo):
         return valor
 
 def pedir_parcial(_num):
-    """Captura asistencia, examen y trabajos de un parcial (HU4 CA1)
-    y devuelve la calificacion del parcial (HU5: 0.30 / 0.50 / 0.20, round 2)."""
+    # Captura asistencia, examen y trabajos de un parcial (HU4 CA1)
+    # y devuelve la calificacion del parcial (HU5: 0.30 / 0.50 / 0.20, round 2).
     print(f"--- Parcial {_num} ---")
     asistencia = pedir_calificacion("Asistencia")
     examen     = pedir_calificacion("Examen")
@@ -420,19 +420,19 @@ def pedir_parcial(_num):
     return calcular_parcial(asistencia, examen, trabajos)
 
 def pedir_parcial_a_cambiar():
-    """Menu para elegir que parcial modificar sin tocar los demas.
-    Regresa 1, 2, 3 o 0 (cancelar)."""
+    # Menu para elegir que parcial modificar sin tocar los demas.
+    # Regresa 1, 2, 3 o 0 (cancelar).
     while True:
-        opcion = input("Que parcial deseas cambiar? (1, 2, 3 / 0 cancelar): ").strip()
+        opcion = input("¿Qué parcial deseas cambiar? (1, 2, 3 / 0 cancelar): ").strip()
         if opcion == "0":
             return 0
         if opcion in ("1", "2", "3"):
             return int(opcion)
-        print("Opcion no valida")
+        print("Opción no válida")
 
 def calcular_estado(_promedio):
-    """HU6 CA2: APROBADO si el promedio es >= a la calificacion aprovatoria,
-    si no REPROBADO. Sin promedio -> 'Sin calificaciones'."""
+    # HU6 CA2: APROBADO si el promedio es >= a la calificacion aprovatoria,
+    # si no REPROBADO. Sin promedio -> 'Sin calificaciones'.
     if _promedio is None:
         return "Sin calificaciones"
     if _promedio >= CALIFICACION_APROVATORIA:
@@ -449,12 +449,12 @@ def registrarAlumno():
     grupo = ""
 
     while True:
-        llamar_pantallas("registarAlumno")
+        llamar_pantallas("registrarAlumno")
 
         try:
-            opcion = int(input("Seleccione una opcion: "))
+            opcion = int(input("Seleccione una opción: "))
         except ValueError:
-            print("Intenta de nuevo, debes de ingresar un número.")
+            print("Intenta de nuevo, debes ingresar un número.")
             limpiarTerm()
             continue
 
@@ -504,7 +504,7 @@ def registrarAlumno():
                 except ValueError as e:
                     print(e)
                 else:
-                    print(f"Matricula generada: {matricula}")
+                    print(f"Matrícula generada: {matricula}")
                     print("Registro exitoso")
                     return
 
@@ -513,7 +513,7 @@ def registrarAlumno():
                 return
 
             case _:
-                print("Opcion no valida")
+                print("Opción no válida")
 
         limpiarTerm()
 
@@ -539,10 +539,10 @@ def consultarAlumnos():
         return 0
 
     print("================= Datos del alumno =================")
-    print(f"Matricula : {alumno['matricula']}")
+    print(f"Matrícula : {alumno['matricula']}")
     print(f"Nombre    : {alumno['nombre']}")
     print(f"Carrera   : {alumno['carrera']}")
-    print(f"Anio      : {alumno['anioIngreso']}")
+    print(f"Año      : {alumno['anioIngreso']}")
     print(f"Turno     : {alumno['turno']}")
     print(f"Grupo     : {alumno['grupo']}")
     print(f"Grado     : {alumno['grado']}")
@@ -583,7 +583,7 @@ def consultarReportes():
 
         print("================= Calificaciones ==================")
         print(f"Alumno   : {alumno['nombre']}")
-        print(f"Matricula: {alumno['matricula']}")
+        print(f"Matrícula: {alumno['matricula']}")
         print(f"Parcial 1: {parcial1}")
         print(f"Parcial 2: {parcial2}")
         print(f"Parcial 3: {parcial3}")
@@ -591,7 +591,7 @@ def consultarReportes():
         print(f"Estado   : {calcular_estado(promedio)}")
         llamar_pantallas("reportesEvaluacion")
 
-        opcion = input("Seleccione una opcion: ").strip()
+        opcion = input("Seleccione una opción: ").strip()
 
         match opcion:
             case "1":
@@ -618,7 +618,7 @@ def consultarReportes():
                 return 0
 
             case _:
-                print("Opcion no valida")
+                print("Opción no válida")
 
         limpiarTerm()
 
@@ -630,9 +630,9 @@ def menuInicio():
         llamar_pantallas("principal")
 
         try:
-            respuesta = int(input("Seleccione una opcion: "))
+            respuesta = int(input("Seleccione una opción: "))
         except ValueError:
-            print("Intenta de nuevo, debes de ingresar un número.")
+            print("Intenta de nuevo, debes ingresar un número.")
             limpiarTerm()
             continue
 
@@ -656,7 +656,7 @@ def menuInicio():
                 print("Saliendo del programa...")
                 break
             case _:
-                print("Opcion no valida")
+                print("Opción no válida")
 
         if respuesta != 0:
             sleep(1)
@@ -670,7 +670,7 @@ def main():
         limpiarTerm()
         llamar_pantallas("logon")
 
-        opt = input("Opcion (solo numeros): ").strip()
+        opt = input("Opción (solo números): ").strip()
 
         if opt == "1":
             registrar()
@@ -685,10 +685,10 @@ def main():
             print("Saliendo del programa...")
             break
         else:
-            print("Opcion invalida. Intente de nuevo")
+            print("Opción inválida. Intente de nuevo...")
             intentos -= 1
 
 if __name__ == "__main__":
-#    main()
-    menuInicio()
-#    consultarAlumnos()
+    main()
+#    menuInicio()
+# Termiando, Ya no voy a mover algo
